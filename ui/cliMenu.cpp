@@ -76,7 +76,7 @@ bool cliMenu::cliRun (const std::vector<std::string>& commandLine){
             else {
                 if (algorythmName == "xtea1" && key.length() != 16) {
                     std::cerr << "XTEA key must be 16 characters long! Generating new one...\n";
-                    setPrintGeneratedKey(); // Сохраняем новый ключ прямо в переменную key!
+                    setPrintGeneratedKey(); 
                 }
                 cipher->encrypt(file.sendBuffer(), key);
             }
