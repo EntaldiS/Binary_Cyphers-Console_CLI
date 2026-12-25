@@ -11,9 +11,6 @@ class rc4 : public ICipher{
 public:
     bool encrypt(std::vector<std::byte>& buffer, const std::string& key) override;
     bool decrypt(std::vector<std::byte>& buffer, const std::string& key) override;
-
-private:
-    bool rc4EncryptDecrypt (std::vector<std::byte>& buffer, const std::string& key); //xor с перестановкой ключа
 };
 
 #endif // RC4
