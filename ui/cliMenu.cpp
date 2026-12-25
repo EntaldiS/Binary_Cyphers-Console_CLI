@@ -36,8 +36,8 @@ bool cliMenu::dataValidation (){ //проверка валидации введ�
     return true;
 }
 
-bool cliMenu::setPrintGeneratedKey (){
-    key = ICipher::generateKey();
+bool cliMenu::printGeneratedKey (){
+
     std::cout << "Your generated key is " << key << "\n"; //вывод сгенерированного 16 байтного ключа
     std::cout << "Copy key and cover it with \"\" brackets\n";
     return true;
@@ -45,10 +45,11 @@ bool cliMenu::setPrintGeneratedKey (){
 
 bool cliMenu::cliRun (const std::vector<std::string>& commandLine){
 
-    std::unique_ptr<ICipher> cipher;
+
 
     if (commandLine[0] == "getkey"){
-       setPrintGeneratedKey ();
+        key = ICipher::generateKey();
+        printGeneratedKey ();
         return true;
     }
 
@@ -60,6 +61,8 @@ bool cliMenu::cliRun (const std::vector<std::string>& commandLine){
             std::cerr << "File reading error!" << std::endl;
             return false;
         }
+
+        std::unique_ptr<ICipher> cipher;
 
         if (algorythmName == "xor") cipher = std::make_unique<xor_h>();
         if (algorythmName == "rc4") cipher = std::make_unique<rc4>();
@@ -76,7 +79,8 @@ bool cliMenu::cliRun (const std::vector<std::string>& commandLine){
             else {
                 if (algorythmName == "xtea1" && key.length() != 16) {
                     std::cerr << "XTEA key must be 16 characters long! Generating new one...\n";
-                    setPrintGeneratedKey(); 
+                    key = ICipher::generateKey();
+                    printGeneratedKey();
                 }
                 cipher->encrypt(file.sendBuffer(), key);
             }

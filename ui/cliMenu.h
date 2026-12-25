@@ -12,7 +12,7 @@ public:
     bool commandLineParser (const std::vector<std::string>& commandLine);
     bool dataValidation (); //проверка валидации введенных данных с консоли
     bool cliRun (const std::vector<std::string>& commandLine);
-    bool setPrintGeneratedKey ();
+    bool printGeneratedKey ();
 };
 
 #endif // CLIMENU_H
