@@ -6,4 +6,4 @@
 - Key generation
 
  ## Quick start (CLI):
- - 'asdasdsad'
+ - ```asdasdsad
