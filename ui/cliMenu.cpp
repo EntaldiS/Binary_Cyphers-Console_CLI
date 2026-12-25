@@ -37,16 +37,12 @@ bool cliMenu::dataValidation (){ //проверка валидации введ�
 }
 
 bool cliMenu::printGeneratedKey (){
-
     std::cout << "Your generated key is " << key << "\n"; //вывод сгенерированного 16 байтного ключа
     std::cout << "Copy key and cover it with \"\" brackets\n";
     return true;
 }
 
 bool cliMenu::cliRun (const std::vector<std::string>& commandLine){
-
-
-
     if (commandLine[0] == "getkey"){
         key = ICipher::generateKey();
         printGeneratedKey ();
