@@ -18,7 +18,7 @@ int main(int argc, char* argv[])
         return 0;
     }
     else{
-        std::cerr << "===Console menu input:===\n[xor]/[rc4]/[xtea1]/[xtea2] [\"key\"] [fileNameRead] [fileNameWrite]\n"
+        std::cerr << "===Console menu input:===\n[xor]/[rc4]/[xtea1]/[xtea2] [\"key\"] [\"fileNameRead\"] [\"fileNameWrite\"]\n"
                      "===For XTEA encryption use 16 bytes length key ONLY! Otherwise the will be generated automatically!===\n";
         std::cerr << "===Or=== [getkey] to generate 16 bytes key";
         return 1;
