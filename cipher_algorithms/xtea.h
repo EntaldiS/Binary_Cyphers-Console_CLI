@@ -22,8 +22,6 @@ private:
     void xteaComposeBuffer (std::vector<std::byte>& buffer, uint32_t& v0, uint32_t& v1, size_t offset);
     void xtea32RoundsCalc (uint32_t& v0, uint32_t& v1, std::array<uint32_t, 4>& keyBin);
     void xtea32RoundsReverseCalc (uint32_t& v0, uint32_t& v1, const std::array<uint32_t, 4>& keyBin);
-    bool xteaEncrypt (std::vector<std::byte>& buffer, const std::string& key); //xtea шифрование с 16 байтным ключом
-    bool xteaDecrypt (std::vector<std::byte>& buffer, const std::string& key); //xtea дешифрование
 };
 
 #endif // XTEA_H
